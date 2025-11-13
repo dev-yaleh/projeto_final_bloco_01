@@ -1,14 +1,22 @@
 import readlinesync = require("readline-sync")
+import { colors } from "./src/util/Colors";
+import { Instrumentos } from "./src/model/Instrumentos";
+import { Guitarras } from "./src/model/Guitarras";
 
 export function main(){
 
     //Variável
     let opcao: number
 
+    //Objeto da Classe Guitarra (Filha)
+    const guitarras: Guitarras = new Guitarras("Les Paul", "Guitarra", "Strinberg", "Black Piano", 2500, "Destro")
+    guitarras.visualizar()
+
     // Laço de Repetição
     while(true){
         
-        console.log("\n******************************************************");
+        console.log(colors.bg.black, colors.fg.cyan,
+            "\n******************************************************");
         console.log("                                                      ");
         console.log("                   Yah's Music Soul                   ");
         console.log("                                                      ");
@@ -24,7 +32,7 @@ export function main(){
         console.log("******************************************************");
         console.log("                                                      ");
 
-        console.log("Entre com a opção desejada: ");
+        console.log("Entre com a opção desejada: ", colors.reset);
         opcao = readlinesync.questionInt("");
 
     // Laço Condicional
@@ -55,12 +63,13 @@ export function main(){
                 console.log("\n\nDeletar Produto\n\n");
 
                 break
-            case 5:
+            case 6:
                 console.log("\n\nSair\n\n");
 
                 break
            default:
                 console.log("\nOpção Inválida! Escolha opções entre 1 e 5.\n");
+            keyPress()
             }
     }
 }
@@ -72,6 +81,12 @@ export function sobre(): void {
     console.log("Yaleh Nóbrega - dev.yaleh@gmail.com");
     console.log("github.com/dev-yaleh");
     console.log("******************************************************");
+}
+
+function keyPress(): void {
+    console.log(colors.reset, "");
+    console.log("\nPressione enter para continuar...");
+    readlinesync.prompt();
 }
 
 main();
