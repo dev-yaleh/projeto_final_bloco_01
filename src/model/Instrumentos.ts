@@ -5,13 +5,15 @@ export abstract class Instrumentos {
     private _marca: string
     private _cor: string
     private _preco: number
+    private _numero: number
 
-    constructor(nome: string, tipo: string, marca: string, cor: string, preco: number){
+    constructor(nome: string, tipo: string, marca: string, cor: string, preco: number, numero: number){
         this._nome = nome
         this._tipo = tipo
         this._marca = marca
         this._cor = cor
         this._preco = preco
+        this._numero = numero
     }
 
     public get nome(){
@@ -49,12 +51,20 @@ export abstract class Instrumentos {
         this._preco = preco
     }
 
+    public get numero(){
+        return this._numero
+    }
+    public set numero(numero: number){
+        this._numero = numero
+    }
+
     public visualizar(): void{
         console.log("\n\n*****************************************************");
         console.log("Informações do Produto:");
         console.log("*****************************************************");
+        console.log("SKU do Produto (n°): " + this._numero)
         console.log("Nome do Produto: " + this._nome);
-        console.log("tipo do Produto: " + this._tipo);
+        console.log("Tipo do Produto: " + this._tipo);
         console.log("Marca do Produto: " + this._marca);
         console.log("Cor do Produto: " + this._cor);
         console.log("Preço: R$" + this._preco.toFixed(2));
